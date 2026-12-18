@@ -63,7 +63,7 @@ that the design recovers all parameters.
 
 Prepares the survey data and estimates the conditional logit, mixed logit and latent class
 models. Run `analysis/0_Main_Script.R`, which finds its own folder. See
-`analysis/README.md` for the script by script description, the output folders, and how the
+[`analysis/README.md`](analysis/README.md) for the script-by-script description, the output folders, and how the
 latent class models handle starting values and local optima.
 
 The full analysis takes about 3 hours on 25 cores and needs about 75 GB of memory, mostly for
