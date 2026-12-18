@@ -1,7 +1,15 @@
 # Load or install the 'spdesign' package ----
+# The script needs spdesign 0.0.6 or older: from 0.0.7 on, dummy-coded levels
+# must start at 1, while the levels below start at 0
 if(!require(spdesign)){
-  install.packages("spdesign")  # Install 'spdesign' if it is not already installed
+  # Install spdesign 0.0.6 from the CRAN archive if it is not already installed
+  install.packages("https://cran.r-project.org/src/contrib/Archive/spdesign/spdesign_0.0.6.tar.gz",
+                   repos = NULL, type = "source")
   library(spdesign)             # Load the 'spdesign' package
+}
+if (packageVersion("spdesign") > "0.0.6") {
+  stop("This script needs spdesign 0.0.6, but ", packageVersion("spdesign"), " is installed. ",
+       "Install it with remotes::install_version(\"spdesign\", \"0.0.6\").")
 }
 
 # Define utility functions for each alternative ----
