@@ -68,7 +68,11 @@ SPLIT_NOISE <- 0.25    # relative noise on the duplicated class
 
 MAX_HOURS_MODEL <- 4   # no new starts for a model after this time
 MAXITER         <- 500
-N_CORES         <- 4
+# Under SLURM use the allocated cores minus one, as the mixed logits do;
+# otherwise 4
+N_CORES <- if (nzchar(Sys.getenv("SLURM_CPUS_PER_TASK"))) {
+  max(1, as.integer(Sys.getenv("SLURM_CPUS_PER_TASK")) - 1)
+} else 4
 
 RUN_DIR <- file.path(SEARCH_DIR, paste0("run_", format(Sys.time(), "%Y%m%d_%H%M")))
 dir.create(RUN_DIR, recursive = TRUE, showWarnings = FALSE)

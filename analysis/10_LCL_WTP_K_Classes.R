@@ -36,7 +36,11 @@ close_sinks()
 ## -------------------------------------------------------------- ##
 
 K_SET   <- 2:7
-N_CORES <- 4
+# Under SLURM use the allocated cores minus one, as the mixed logits do;
+# otherwise 4
+N_CORES <- if (nzchar(Sys.getenv("SLURM_CPUS_PER_TASK"))) {
+  max(1, as.integer(Sys.getenv("SLURM_CPUS_PER_TASK")) - 1)
+} else 4
 
 BASE    <- file.path("Hauptstudie", "Estimation_results", "LCLogit", "WTP_Space")
 OUT_DIR <- c(sociodem = file.path(BASE, "enumeration_sociodem"),
